@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 de Febrero</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #141414;
+            color: #fff;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        /* Estilo Netflix - Header */
+        .netflix-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+            transition: background-color 0.3s;
+        }
+
+        .netflix-logo {
+            height: 40px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e50914;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo-text span {
+            color: #fff;
+        }
+
+        /* Hero section - Portada principal CON TU IMAGEN */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('propuesta.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Mensaje de fallback si la imagen no carga */
+        .hero::before {
+            content: "Imagen de propuesta para Norkis";
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            z-index: 1;
+            display: none;
+        }
+
+        .no-image .hero::before {
+            display: block;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #e5e5e5;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .cta-button {
+            background-color: #e50914;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button:hover {
+            background-color: #f40612;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Sección de propuesta */
+        .proposal-section {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: #141414;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #e50914;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: #e50914;
+            bottom: -10px;
+            left: 0;
+        }
+
+        .proposal-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(20, 20, 20, 0.9);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+        }
+
+        .proposal-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #e5e5e5;
+            text-align: left;
+        }
+
+        .highlight {
+            color: #e50914;
+            font-weight: bold;
+        }
+
+        .love-message {
+            font-style: italic;
+            font-size: 1.6rem;
+            margin: 40px 0;
+            padding: 20px;
+            border-left: 3px solid #e50914;
+            background-color: rgba(229, 9, 20, 0.1);
+            text-align: center;
+        }
+
+        /* Sección de respuesta */
+        .response-section {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: #000;
+        }
+
+        .response-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .response-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .response-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 150px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .yes-btn {
+            background-color: #e50914;
+            color: white;
+        }
+
+        .no-btn {
+            background-color: #333;
+            color: white;
+        }
+
+        .response-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .yes-btn:hover {
+            background-color: #f40612;
+        }
+
+        .no-btn:hover {
+            background-color: #444;
+        }
+
+        /* Botón SÍ con efecto de agrandamiento */
+        .yes-btn.growing {
+            animation: growButton 0.5s forwards;
+        }
+
+        @keyframes growButton {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.3);
+            }
+            100% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Footer estilo Netflix */
+        .netflix-footer {
+            padding: 40px 20px;
+            text-align: center;
+            background-color: #000;
+            border-top: 1px solid #333;
+        }
+
+        .footer-text {
+            color: #808080;
+            margin-bottom: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: #808080;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #e50914;
+        }
+
+        /* Modal para respuesta positiva */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #141414;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #e50914;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            color: #e50914;
+            margin-bottom: 20px;
+        }
+
+        .modal-text {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #e5e5e5;
+        }
+
+        .close-modal {
+            background-color: #e50914;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Efectos para el botón "No" */
+        .no-btn.running {
+            position: relative;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+                padding: 15px;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+                padding: 10px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .proposal-text {
+                font-size: 1.2rem;
+            }
+            
+            .love-message {
+                font-size: 1.3rem;
+            }
+            
+            .response-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .response-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+                padding: 10px;
+            }
+            
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+            }
+            
+            .proposal-container {
+                padding: 25px 15px;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Estilos para el nombre de Norkis */
+        .girlfriend-name {
+            color: #e50914;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+        }
+        
+        /* Indicador de carga de imagen */
+        .image-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header estilo Netflix -->
+    <header class="netflix-header">
+        <div class="logo-text">AMOR<span>FLIX</span></div>
+        <div class="user-icon">
+            <i class="fas fa-heart" style="color: #e50914; font-size: 24px;"></i>
+        </div>
+    </header>
+
+    <!-- Sección Hero / Portada -->
+    <section class="hero" id="hero">
+        <div class="image-loading" id="imageLoading">Cargando imagen especial...</div>
+        <div class="hero-content">
+            <h1 class="hero-title">Para <span class="girlfriend-name">Mi Esposa Hermosa</span><br> Una Propuesta Especial</h1>
+            <p class="hero-subtitle">Una invitación para compartir el día más romántico del año</p>
+            <button class="cta-button" id="seeProposalBtn">
+                <i class="fas fa-play"></i> Ver Propuesta
+            </button>
+        </div>
+    </section>
+
+    <!-- Sección de Propuesta -->
+    <section class="proposal-section" id="proposal">
+        <h2 class="section-title">Para Ti, Mi Estrellita</h2>
+        <div class="proposal-container">
+            <p class="proposal-text">
+                Querida <span class="highlight">Norkis</span>,
+            </p>
+            <p class="proposal-text">
+                El <span class="highlight">14 de febrero</span> se acerca, y no puedo dejar pasar la oportunidad de 
+                hacer de este día algo verdaderamente especial, único e mágico... <span class="highlight">contigo</span>.
+            </p>
+            <p class="proposal-text">
+                Este no es solo otro día en el calendario. Es una excusa perfecta para celebrar lo 
+                afortunado que soy de tenerte en mi vida.
+            </p>
+            <div class="love-message">
+                "El amor no es algo que se encuentra. El amor es algo que nos encuentra a nosotros. 
+                Y contigo, sé que he encontrado el más hermoso de todos."
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Respuesta -->
+    <section class="response-section" id="response">
+        <h2 class="section-title">Tu Respuesta</h2>
+        <div class="response-container">
+            <p class="proposal-text" style="text-align: center; font-size: 1.8rem; margin: 30px 0;">
+                ¿Aceptas pasar el <span class="highlight">14 de febrero</span> conmigo?
+            </p>
+            
+            <div class="response-buttons">
+                <button class="response-btn yes-btn" id="yesBtn">¡SÍ, CLARO QUE SÍ!</button>
+                <button class="response-btn no-btn" id="noBtn">Quizás otro día...</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="netflix-footer">
+        <p class="footer-text">Hecho con ❤️ especialmente para ti, Mi Princesa</p>
+        <p class="footer-text">Esta propuesta es exclusiva y no está disponible en ningún otro lugar</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+    </footer>
+
+    <!-- Modal para respuesta positiva -->
+    <div class="modal" id="responseModal">
+        <div class="modal-content">
+            <h2 class="modal-title">¡ME FASCINAAAS!</h2>
+            <p class="modal-text">Te amo más de lo que las palabras pueden expresar.</p>
+            <button class="close-modal" id="closeModal">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        // Elementos DOM
+        const seeProposalBtn = document.getElementById('seeProposalBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const responseModal = document.getElementById('responseModal');
+        const closeModal = document.getElementById('closeModal');
+        const imageLoading = document.getElementById('imageLoading');
+        
+        // Lista de textos alternativos para el botón NO
+        const noButtonTexts = [
+            "¡No me escapes!",
+            "¡No no no no!",
+            "¡El otro el otro!",
+            "¡Por aquí no!",
+            "¡Casi pero no!",
+            "¡Aquí tampoco!",
+            "¡Sigue intentando!",
+            "¡No me atraparás!",
+            "¡Más rápido!",
+            "¡Casi lo logras!"
+        ];
+        
+        // Contador de clics para cambiar entre textos
+        let noButtonClickCount = 0;
+        
+        // Verificar si la imagen se carga correctamente
+        window.addEventListener('load', function() {
+            const heroSection = document.querySelector('.hero');
+            const img = new Image();
+            img.src = 'propuesta.jpeg';
+            
+            img.onload = function() {
+                // Imagen cargada correctamente
+                imageLoading.style.display = 'none';
+                console.log('Imagen propuesta.jpeg cargada correctamente');
+            };
+            
+            img.onerror = function() {
+                // Error al cargar la imagen
+                imageLoading.textContent = 'Imagen no encontrada. Asegúrate de que propuesta.jpeg esté en la misma carpeta.';
+                imageLoading.style.color = '#e50914';
+                console.error('Error: No se pudo cargar propuesta.jpeg');
+                
+                // Cambiar a imagen de respaldo
+                heroSection.style.backgroundImage = "linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80')";
+                
+                // Mostrar mensaje
+                document.body.classList.add('no-image');
+            };
+        });
+        
+        // Scroll suave a la sección de propuesta
+        seeProposalBtn.addEventListener('click', () => {
+            document.getElementById('proposal').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+        
+        // Botón SÍ - Mostrar modal y efecto de agrandamiento
+        yesBtn.addEventListener('click', function() {
+            // Agregar clase para efecto de agrandamiento
+            this.classList.add('growing');
+            
+            // Después de la animación, mostrar el modal
+            setTimeout(() => {
+                responseModal.style.display = 'flex';
+                
+                // Quitar la clase después de mostrar el modal
+                setTimeout(() => {
+                    this.classList.remove('growing');
+                }, 100);
+            }, 500);
+        });
+        
+        // Botón NO - Comportamiento divertido con múltiples textos
+        noBtn.addEventListener('click', function() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            const buttonWidth = this.offsetWidth;
+            const buttonHeight = this.offsetHeight;
+            
+            // Calcular posición aleatoria dentro de la ventana
+            const randomX = Math.floor(Math.random() * (windowWidth - buttonWidth));
+            const randomY = Math.floor(Math.random() * (windowHeight - buttonHeight));
+            
+            // Mover el botón a la posición aleatoria
+            this.style.position = 'fixed';
+            this.style.left = `${randomX}px`;
+            this.style.top = `${randomY}px`;
+            this.classList.add('running');
+            
+            // Guardar el texto original
+            const originalText = this.textContent;
+            
+            // Seleccionar texto alternativo basado en el contador
+            const selectedText = noButtonTexts[noButtonClickCount % noButtonTexts.length];
+            this.textContent = selectedText;
+            
+            // Incrementar el contador para el próximo clic
+            noButtonClickCount++;
+            
+            // Restaurar el texto original después de 1 segundo
+            setTimeout(() => {
+                this.textContent = originalText;
+            }, 1000);
+        });
+        
+        // Cerrar modal
+        closeModal.addEventListener('click', () => {
+            responseModal.style.display = 'none';
+        });
+        
+        // Cerrar modal al hacer clic fuera
+        window.addEventListener('click', (e) => {
+            if (e.target === responseModal) {
+                responseModal.style.display = 'none';
+            }
+        });
+        
+        // Efecto en el header al hacer scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.netflix-header');
+            if (window.scrollY > 50) {
+                header.style.backgroundColor = 'rgba(0, 0, 0, 0.9)';
+            } else {
+                header.style.backgroundColor = 'rgba(0, 0, 0, 0)';
+            }
+        });
+        
+        // Efecto de escritura automática para el título
+        const heroTitleElement = document.querySelector('.hero-title');
+        
+        // Función para animar la escritura del título
+        function typeWriterEffect(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+        
+        // Iniciar efecto de escritura al cargar la página
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                typeWriterEffect(heroTitleElement, heroTitleElement.textContent, 80);
+            }, 1500);
+        });
+        
+        // Efecto de latidos en el corazón del header
+        const heartIcon = document.querySelector('.fa-heart');
+        setInterval(() => {
+            heartIcon.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                heartIcon.style.transform = 'scale(1)';
+            }, 300);
+        }, 2000);
+    </script>
+</body>
+</html>
